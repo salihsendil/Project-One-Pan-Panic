@@ -68,6 +68,7 @@ public class InputHandler : MonoBehaviour
     {
         switch (signal.Phase)
         {
+            case GamePhase.Tutorial:
             case GamePhase.Play:
                 playerInput.Enable();
                 break;

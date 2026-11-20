@@ -19,6 +19,7 @@ public class GameManager : MonoBehaviour
     [Header("UI Displays")]
     [SerializeField] private GameStatusDisplay statusDisplay;
     [SerializeField] private TimerDisplay timerDisplay;
+    [SerializeField] private GameCompletePanelDisplay completePanel;
 
     //Scene Service üzerinden scene fully loaded sinyalini dinleyip kamera blend hareketini ona göre yapabiliriz.
 
@@ -39,6 +40,21 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 1;
     }
 
+    //private void OnEnable()
+    //{
+    //    signalBus.Subscribe<SceneFullyLoadedSignal>(GameLoaded);
+    //}
+
+    //private void OnDisable()
+    //{
+    //    signalBus.Unsubscribe<SceneFullyLoadedSignal>(GameLoaded);
+    //}
+
+    //private void GameLoaded()
+    //{
+    //    GamePhase = GamePhase.Preparation;
+    //}
+
     private void Start()
     {
         GamePhase = GamePhase.Preparation;
@@ -51,7 +67,7 @@ public class GameManager : MonoBehaviour
         switch (GamePhase)
         {
             case GamePhase.Preparation:
-
+                Debug.Log(timer.Remaining);
                 timer.Tick(deltaTime);
                 if (timer.IsFinished)
                     GamePhase = levelConfig.StartPhase;
@@ -90,9 +106,13 @@ public class GameManager : MonoBehaviour
                 timer.Set(PREPARATION_TIME);
                 break;
 
+            //case GamePhase.Tutorial:
+
+            //    break;
+
             case GamePhase.Countdown:
                 timer.Set(levelConfig.CountdownTime);
-                StartCoroutine(statusDisplay.ShowCountdown("Get Ready", "GO!", 3f));
+                StartCoroutine(statusDisplay.ShowCountdown("Get Ready", "GO!", levelConfig.CountdownTime));
                 break;
 
             case GamePhase.Play:
@@ -102,6 +122,7 @@ public class GameManager : MonoBehaviour
 
             case GamePhase.Finish:
                 statusDisplay.Show("Time's UP!");
+                completePanel.ShowSetPanel();
                 break;
         }
 

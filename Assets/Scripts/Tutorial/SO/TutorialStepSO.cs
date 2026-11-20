@@ -25,7 +25,7 @@ public class TutorialStep
 
     [Header("Guadiance")]
     public bool ShowGuidance;
-    public TutorialTargetType GuidanceType; // ayný anda iki farklý hedef göstermek için biþeyler yapabilir miyiz?
+    public TutorialTargetType GuidanceType;
     public Sprite GuidanceIcon;
 
     [Header("Extra")]
@@ -53,7 +53,8 @@ public enum TutorialTargetType
 {
     None,
     HolderCounter,
-    CuttingCounter,
+    CuttingCounter_0,
+    CuttingCounter_1,
     TomatoDispenser,
     LettuceDispenser,
     PlateDispenser,

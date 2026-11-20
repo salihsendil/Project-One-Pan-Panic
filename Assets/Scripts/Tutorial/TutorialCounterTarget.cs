@@ -8,7 +8,7 @@ public class TutorialCounterTarget : MonoBehaviour
     [Header("Target Type")]
     [SerializeField] private TutorialTargetType tutorialTargetType;
 
-    [Header("Target Type")]
+    [Header("UI")]
     [SerializeField] private GuidancePointer pointer;
 
     public TutorialTargetType TargetType { get => tutorialTargetType; }

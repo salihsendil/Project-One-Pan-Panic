@@ -25,7 +25,6 @@ public class SceneService : MonoBehaviour
 
     private IEnumerator LoadSceneAsync(ScenesEnum sceneToLoad)
     {
-
         bool transitionCompleted = false;
         loadingPanel.SetCanvasVisibility(true, () => transitionCompleted = true);
         yield return new WaitUntil(() => transitionCompleted == true);
@@ -89,7 +88,7 @@ public class SceneService : MonoBehaviour
         loadingPanel.SetCanvasVisibility(false, () => transitionCompleted = true);
         yield return new WaitUntil(() => transitionCompleted == true);
 
-        yield return new WaitForSeconds(0.3f);
+        yield return new WaitForSeconds(0.3f); // bunu kaldýralým game manager sinyali dinlesin sonra prep fazýna geçsin.
 
         signalBus.Fire(new SceneFullyLoadedSignal(currentScene));
     }
@@ -97,6 +96,11 @@ public class SceneService : MonoBehaviour
     public void StartLoadSceneAsync(ScenesEnum scene)
     {
         StartCoroutine(LoadSceneAsync(scene));
+    }
+    
+    public void ReloadCurrentScene()
+    {
+        StartCoroutine(LoadSceneAsync(currentScene));
     }
 
     public void QuitGame()

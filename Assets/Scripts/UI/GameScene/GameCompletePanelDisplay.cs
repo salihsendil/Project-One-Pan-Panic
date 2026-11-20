@@ -8,30 +8,32 @@ using Zenject;
 public class GameCompletePanelDisplay : MonoBehaviour
 {
     //Zenject
-    [Inject] private SignalBus signalBus;
     [Inject] private LevelStatsService levelStatsService;
     [Inject] private LevelDataService levelDataService;
 
     [Header("Panel")]
-    [SerializeField] private CanvasGroup panel;
+    [SerializeField] private CanvasGroup background;
+    [SerializeField] private GameObject panel;
 
 
     [Header("Panel")]
-    [SerializeField] private int openDelay = 1000;
+    [SerializeField] private int openDelay = 2000;
 
     [Header("Texts")]
     [SerializeField] private TMP_Text scoreText;
     [SerializeField] private TMP_Text highscoreText;
-    [SerializeField] private TMP_Text failOrderText;
     [SerializeField] private TMP_Text completeOrderText;
+    [SerializeField] private TMP_Text failOrderText;
     [SerializeField] private TMP_Text earnedGoldText;
 
-    private void Awake()
+
+    private void Start()
     {
-        panel = GetComponent<CanvasGroup>();
-        panel.alpha = 0;
-        panel.blocksRaycasts = false;
-        panel.interactable = false;
+        background.alpha = 0f;
+        background.gameObject.SetActive(false);
+
+        panel.SetActive(false);
+        panel.transform.localScale = Vector3.zero;
 
         scoreText.alpha = 0;
         scoreText.rectTransform.localScale = Vector3.zero;
@@ -39,25 +41,14 @@ public class GameCompletePanelDisplay : MonoBehaviour
         highscoreText.alpha = 0;
         highscoreText.rectTransform.localScale = Vector3.zero;
 
-        failOrderText.alpha = 0;
-        failOrderText.rectTransform.localScale = Vector3.zero;
-
         completeOrderText.alpha = 0;
         completeOrderText.rectTransform.localScale = Vector3.zero;
 
+        failOrderText.alpha = 0;
+        failOrderText.rectTransform.localScale = Vector3.zero;
+
         earnedGoldText.alpha = 0;
         earnedGoldText.rectTransform.localScale = Vector3.zero;
-
-    }
-
-    private void OnEnable()
-    {
-        //signalBus.Subscribe<GamePhaseChangedSignal>(ShowSetPanel);
-    }
-
-    private void OnDisable()
-    {
-        //signalBus.Subscribe<GamePhaseChangedSignal>(ShowSetPanel);
     }
 
     private Sequence AnimateText(TMP_Text text, int targetValue)
@@ -89,18 +80,21 @@ public class GameCompletePanelDisplay : MonoBehaviour
 
         mainSequence.Append(AnimateText(scoreText, levelStatsService.GetStat(StatsType.Score)));
         mainSequence.Append(AnimateText(highscoreText, levelDataService.GetCurrentLevelHighscore()));
-        mainSequence.Append(AnimateText(failOrderText, levelStatsService.GetStat(StatsType.FailOrder)));
         mainSequence.Append(AnimateText(completeOrderText, levelStatsService.GetStat(StatsType.CompleteOrder)));
+        mainSequence.Append(AnimateText(failOrderText, levelStatsService.GetStat(StatsType.FailOrder)));
         mainSequence.Append(AnimateText(earnedGoldText, levelStatsService.GetStat(StatsType.EarnedGold)));
     }
 
-    private async void ShowSetPanel()
+    public async void ShowSetPanel()
     {
         await Task.Delay(openDelay);
-        
-        panel.alpha = 1;
-        panel.blocksRaycasts = true;
-        panel.interactable = true;
+
+        background.gameObject.SetActive(true);
+        background.DOFade(1f, 0.5f).SetUpdate(true);
+
+        panel.SetActive(true);
+        panel.transform.localScale = Vector3.zero;
+        panel.transform.DOScale(Vector3.one, 0.5f).SetEase(Ease.OutBack).SetUpdate(true);
 
         SetStatsText();
     }

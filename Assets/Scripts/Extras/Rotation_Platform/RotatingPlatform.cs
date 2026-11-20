@@ -2,11 +2,11 @@ using DG.Tweening;
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class RotatingPlatform : MonoBehaviour
 {
     [Header("References")]
     [SerializeField] private Rigidbody rb;
-    [SerializeField] private Transform visualTransform; //For Tween Only!!
 
     [Header("Rotation Settings")]
     [SerializeField] private float rotationAmount = 90f;
@@ -15,6 +15,7 @@ public class RotatingPlatform : MonoBehaviour
     [SerializeField] private float rotationThreshold = 1f;
 
     [Header("Shake Settings")]
+    [SerializeField] private Transform visualTransform; //For Tween Only!!
     [SerializeField] private float shakeDuration = 3f;
     [SerializeField] private float shakeStrength = 0.1f;
     [SerializeField] private int shakeVibrato = 100;
@@ -25,23 +26,29 @@ public class RotatingPlatform : MonoBehaviour
     private Tween shakeTween;
     private Coroutine rotationCoroutine;
 
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
     private void Start()
     {
-        shakeTween = visualTransform.DOShakePosition(
-            shakeDuration,
-            shakeStrength,
-            shakeVibrato,
-            shakeRandomness).SetAutoKill(false).Pause();
+        if (visualTransform != null)
+            shakeTween = visualTransform.DOShakePosition(
+                shakeDuration,
+                shakeStrength,
+                shakeVibrato,
+                shakeRandomness).SetAutoKill(false).Pause();
 
         delay = new(rotationDelay);
         waitForFixedUpdate = new();
         rotationCoroutine = StartCoroutine(RotatePlatform());
     }
 
-
     private void OnDestroy()
     {
-        shakeTween?.Kill();
+        if (visualTransform != null)
+            shakeTween?.Kill();
 
         if (rotationCoroutine != null)
         {
@@ -58,7 +65,8 @@ public class RotatingPlatform : MonoBehaviour
 
             float targetYAngle = rb.rotation.eulerAngles.y + rotationAmount;
 
-            shakeTween.Restart();
+            if (visualTransform != null)
+                shakeTween.Restart();
 
             while (Mathf.Abs(Mathf.DeltaAngle(rb.rotation.eulerAngles.y, targetYAngle)) > rotationThreshold)
             {

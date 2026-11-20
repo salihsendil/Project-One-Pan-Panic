@@ -93,10 +93,10 @@ public class CounterSwapManager : MonoBehaviour
             );
         }
 
-        sequence.AppendCallback(() => SetCounterActive(false));
+        sequence.AppendCallback(() => SetCountersActiveAndAlign(false));
         sequence.AppendCallback(SwapCountersPositions);
         sequence.AppendInterval(appendCallbackDelay);
-        sequence.AppendCallback(() => SetCounterActive(true));
+        sequence.AppendCallback(() => SetCountersActiveAndAlign(true));
 
         for (int i = 0; i < swapCounterSize; i++)
         {
@@ -108,10 +108,15 @@ public class CounterSwapManager : MonoBehaviour
         }
     }
 
-    private void SetCounterActive(bool isActive)
+    private void SetCountersActiveAndAlign(bool isActive)
     {
         for (int i = 0; i < swapCounterSize; i++)
+        {
             counters[i].gameObject.SetActive(isActive);
+
+            if (isActive)
+                counters[i].transform.rotation = counters[i].transform.parent.rotation;
+        }
     }
 
     private void SwapCountersPositions()
@@ -120,8 +125,12 @@ public class CounterSwapManager : MonoBehaviour
         {
             int random = Random.Range(i, swapCounterSize);
             Vector3 tempCounterPos = counters[i].transform.position;
+            Transform tempParent = counters[i].transform.parent;
             counters[i].transform.position = counters[random].transform.position;
+            counters[i].transform.SetParent(counters[random].transform.parent);
             counters[random].transform.position = tempCounterPos;
+            counters[random].transform.SetParent(tempParent);
+
         }
     }
 }

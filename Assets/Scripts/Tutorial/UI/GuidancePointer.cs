@@ -8,9 +8,10 @@ public class GuidancePointer : MonoBehaviour
 {
     [Header("Canvas")]
     [SerializeField] private CanvasGroup canvasGroup;
+    [SerializeField] private BillboardCanvas billboard;
 
     [Header("Positioning")]
-    [SerializeField] private Vector3 offset = new(0, 0.75f, 0.5f);
+    [SerializeField] private Vector3 offset = new(0, 0.75f, 0.1f);
 
     [Header("Visual")]
     [SerializeField] private Image iconImage;
@@ -43,12 +44,15 @@ public class GuidancePointer : MonoBehaviour
         iconImage.enabled = tutorialIcon != null;
         iconImage.sprite = tutorialIcon;
 
+        billboard.Register(canvasGroup);
+
         StartTween();
     }
 
     public void Hide()
     {
         canvasGroup.DOFade(0f, 0.2f).SetEase(Ease.InOutSine);
+        billboard.Unregister(canvasGroup);
         transform.DOKill();
     }
 }

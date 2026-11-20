@@ -7,7 +7,7 @@ public class LevelConfigSO : ScriptableObject
     public GamePhase StartPhase;
 
     [Header("Time")]
-    public int CountdownTime = 3;
+    [ReadOnly] public int CountdownTime = 3;
     public int LevelTime;
 
     [Header("Score")]

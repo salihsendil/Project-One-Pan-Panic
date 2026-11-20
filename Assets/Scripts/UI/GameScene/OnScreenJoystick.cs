@@ -18,7 +18,7 @@ public class OnScreenJoystick : OnScreenControl, IPointerDownHandler, IDragHandl
     [SerializeField] private Vector2 padDefaultScreenPos;
 
     [Header("Nub Settings")]
-    [SerializeField] private float nubRange = 120f;
+    [SerializeField] private float nubRange = 140f;
 
     protected override string controlPathInternal
     {

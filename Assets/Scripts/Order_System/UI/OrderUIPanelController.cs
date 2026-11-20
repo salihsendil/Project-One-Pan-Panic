@@ -5,8 +5,8 @@ using Zenject;
 public class OrderUIPanelController : MonoBehaviour
 {
     [Inject] private SignalBus signalBus;
+    [Inject] private OrderConfigSO orderConfig;
 
-    [SerializeField] private OrderConfigSO orderConfig;
     [SerializeField] private OrderUICard cardPrefab;
     private Stack<OrderUICard> cardStack = new();
     private Dictionary<int, OrderUICard> activeCards = new();

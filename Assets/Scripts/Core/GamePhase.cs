@@ -8,6 +8,8 @@ public enum GamePhase
     [InspectorName("DebugOnly/Preparation")]
     Preparation,
 
+    Tutorial,
+    
     Countdown = 5,
     Play,
 

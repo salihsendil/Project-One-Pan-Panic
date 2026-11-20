@@ -7,6 +7,7 @@ public class TutorialStepManager : MonoBehaviour
     //Zenject
     [Inject] private SignalBus signalBus;
     [Inject] private OrderManager orderManager;
+    [Inject] private GameManager gameManager;
 
     //Tutorial Targets
     private Dictionary<TutorialTargetType, List<TutorialCounterTarget>> targetPairs = new();
@@ -18,16 +19,16 @@ public class TutorialStepManager : MonoBehaviour
     [Header("Dialogue")]
     [SerializeField] private DialoguePanelDisplay dialoguePanel;
 
-    [Header("Guidance")]
-    [SerializeField] private GuidancePointer pointer;
-
     [Header("Modules")]
     [SerializeField] private List<ItemInteractionModule> interactionModules;
+    [SerializeField] private List<IngredientDispenserModule> ingredientModules;
     [SerializeField] private List<IngredientItem> ingredients;
     [SerializeField] private List<Plate> plates;
 
     private void SubscribeToEvents()
     {
+        signalBus.Subscribe<GamePhaseChangedSignal>(StartTutorial);
+
         signalBus.Subscribe<OrderDeliveredSignal>(OrderDelivered);
 
         var list = FindObjectsByType<TutorialCounterTarget>(FindObjectsInactive.Include, FindObjectsSortMode.None);
@@ -49,6 +50,13 @@ public class TutorialStepManager : MonoBehaviour
             this.interactionModules.Add(interactionModule);
         }
 
+        var ingredientModules = FindObjectsByType<IngredientDispenserModule>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (var ingredientModule in ingredientModules)
+        {
+            ingredientModule.OnItemTransferred += ItemTransfferred;
+            this.ingredientModules.Add(ingredientModule);
+        }
+
         var ingredients = FindObjectsByType<IngredientItem>(FindObjectsInactive.Include, FindObjectsSortMode.None);
         foreach (var ingredient in ingredients)
         {
@@ -66,6 +74,8 @@ public class TutorialStepManager : MonoBehaviour
 
     private void UnsubscribeFromEvents()
     {
+        signalBus.Unsubscribe<GamePhaseChangedSignal>(StartTutorial);
+
         signalBus.Unsubscribe<OrderDeliveredSignal>(OrderDelivered);
 
         foreach (var interaction in interactionModules)
@@ -73,6 +83,12 @@ public class TutorialStepManager : MonoBehaviour
             interaction.OnItemTransferred -= ItemTransfferred;
         }
         interactionModules.Clear();
+
+        foreach (var ingredientModule in ingredientModules)
+        {
+            ingredientModule.OnItemTransferred -= ItemTransfferred;
+        }
+        ingredientModules.Clear();
 
         foreach (var ingredient in ingredients)
         {
@@ -87,11 +103,9 @@ public class TutorialStepManager : MonoBehaviour
         plates.Clear();
     }
 
-    //subs to gamephasechanged signal and start tutorial after preparation
     private void Start()
     {
         SubscribeToEvents();
-        StartStep();
     }
 
     private void OnDisable()
@@ -99,9 +113,21 @@ public class TutorialStepManager : MonoBehaviour
         UnsubscribeFromEvents();
     }
 
+    private async void StartTutorial(GamePhaseChangedSignal signal)
+    {
+        if (signal.Phase != GamePhase.Tutorial) return;
+        await dialoguePanel.Open();
+        StartStep();
+    }
+
     private void StartStep()
     {
         TutorialStep step = tutorialSteps.Steps[currentStepIndex];
+
+        dialoguePanel.SetDialogue(step.Dialogue);
+
+        bool showSkipText = step.CompletionCondition == TutorialCompletionCondition.Tap;
+        dialoguePanel.ShowSkipText(showSkipText);
 
         foreach (var targetList in targetPairs.Values)
         {
@@ -123,7 +149,6 @@ public class TutorialStepManager : MonoBehaviour
             }
         }
 
-        dialoguePanel.Show(step.Dialogue);
 
         if (step.ShowGuidance)
         {
@@ -144,9 +169,22 @@ public class TutorialStepManager : MonoBehaviour
 
     private void GetNextStep()
     {
-        Debug.Log("Step Complete!");
         currentStepIndex++;
+
+        if (currentStepIndex >= tutorialSteps.Steps.Count - 1)
+        {
+            CompleteTutorial();
+            return;
+        }
+
         StartStep();
+    }
+
+    private void CompleteTutorial()
+    {
+        dialoguePanel.Close();
+        gameObject.SetActive(false);
+        gameManager.GamePhase = GamePhase.Countdown;
     }
 
     private void ItemTransfferred(IInteractor from, IInteractor to, IPickable pickable)
@@ -159,8 +197,6 @@ public class TutorialStepManager : MonoBehaviour
             return;
         if (step.RequiredItem != pickable.ItemType)
             return;
-
-        Debug.Log($"{pickable.ItemType} is transferred from: {(from as Component).name} to: {(to as Component).name}.");
 
         GetNextStep();
     }
@@ -178,8 +214,6 @@ public class TutorialStepManager : MonoBehaviour
         if (step.PreparationStage != ingredientItem.PreparationStage)
             return;
 
-        Debug.Log($"{ingredientItem.ItemType} is processed. Current preparation stage is: {ingredientItem.PreparationStage}.");
-
         GetNextStep();
     }
 
@@ -194,8 +228,6 @@ public class TutorialStepManager : MonoBehaviour
         if (step.RequiredItem != pickable.ItemType)
             return;
 
-        Debug.Log($"{pickable.ItemType} is transferred to: {containerItem.name}.");
-
         GetNextStep();
     }
 
@@ -205,8 +237,6 @@ public class TutorialStepManager : MonoBehaviour
 
         if (step.RequiredRecipe != signal.Order.Recipe)
             return;
-
-        Debug.Log($"{signal.Order.Recipe} delivered succesfully!.");
 
         GetNextStep();
     }

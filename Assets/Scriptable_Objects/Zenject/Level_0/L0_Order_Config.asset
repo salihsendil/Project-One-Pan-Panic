@@ -13,5 +13,8 @@ MonoBehaviour:
   m_Name: L0_Order_Config
   m_EditorClassIdentifier: 
   MaxOrderCount: 1
-  OrderSpawnInterval: 0
-  Recipes: []
+  OrderSpawnInterval: 15
+  Recipes:
+  - {fileID: 11400000, guid: f390cf5b2863dad4b98ada4f658235dc, type: 2}
+  - {fileID: 11400000, guid: cab827df696d03843b215e871e6bd3e1, type: 2}
+  - {fileID: 11400000, guid: 5b3ccc9c5cc44bb4c89a294beee3d0a4, type: 2}

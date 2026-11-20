@@ -30,8 +30,10 @@ public class OrderUICard : MonoBehaviour
 
     private void Awake()
     {
-        rectTransform = GetComponent<RectTransform>();
-        background = GetComponent<Image>();
+        foreach (var icon in ingredientIcon)
+        {
+            icon.gameObject.SetActive(false);
+        }
     }
 
     private void Update()
@@ -64,6 +66,7 @@ public class OrderUICard : MonoBehaviour
 
     private void OrderExpired()
     {
+        rectTransform.DOKill();
         rectTransform.DOShakeAnchorPos(0.6f, 40f, 60, 90, true);
         background.DOColor(orderExpiredColor, 0.1f).SetLoops(6, LoopType.Yoyo);
         timeBar.fillAmount = 1;
@@ -71,37 +74,40 @@ public class OrderUICard : MonoBehaviour
 
     public void Initialize(Order order)
     {
+
         currentOrder = order;
         RecipeSO recipe = order.Recipe;
 
-
-        recipeIcon.enabled = false;
         recipeIcon.sprite = recipe.Icon;
 
         for (int i = 0; i < recipe.Ingredients.Count; i++)
         {
-            ingredientIcon[i].enabled = true;
+            ingredientIcon[i].gameObject.SetActive(true);
             ingredientIcon[i].sprite = recipe.Ingredients[i].IngredientSO.Icon;
         }
 
         timeBar.fillAmount = 1;
-        gameObject.SetActive(true);
         currentOrder.OnOrderSetAgain += OrderExpired;
+
+        gameObject.SetActive(true);
+
+        rectTransform.localScale = Vector3.zero;
+        rectTransform.DOKill();
+        rectTransform.DOScale(Vector3.one, 0.3f).SetEase(Ease.OutBack);
     }
 
     public void Disable()
     {
         StopShakePanel();
-        gameObject.SetActive(false);
-
-        recipeIcon.enabled = false;
 
         foreach (var icon in ingredientIcon)
         {
-            icon.enabled = false;
+            icon.gameObject.SetActive(false);
         }
 
         currentOrder.OnOrderSetAgain -= OrderExpired;
         currentOrder = null;
+
+        gameObject.SetActive(false);
     }
 }

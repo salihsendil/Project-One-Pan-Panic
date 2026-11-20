@@ -330,4 +330,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   isInteractionEnabled: 1
   plateSO: {fileID: 11400000, guid: 1d539075f45bb9041bb931984b6b9763, type: 2}
-  plateRespawnDelay: 2
+  plateSpawnInterval: 2

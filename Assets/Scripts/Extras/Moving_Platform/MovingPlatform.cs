@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Collections;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class MovingPlatform : MonoBehaviour
 {
     [Header("Waypoint")]
@@ -21,6 +22,11 @@ public class MovingPlatform : MonoBehaviour
     private WaitForSeconds waitDelay;
     private WaitForFixedUpdate waitFixedUpdate;
     private Coroutine coroutine;
+
+    private void Awake()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
 
     private void Start()
     {

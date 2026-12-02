@@ -84,6 +84,6 @@ public abstract class BaseCounter : MonoBehaviour, IInteractableCounter
     public void HighlightInteractable(bool canInteractable)
     {
         if (isInteractionEnabled)
-        counterHighlighter.HighlightObject(canInteractable);
+            counterHighlighter.HighlightObject(canInteractable);
     }
 }

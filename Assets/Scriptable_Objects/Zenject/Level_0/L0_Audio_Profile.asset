@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e7349c69e044fde4e817caf4e44539a7, type: 3}
   m_Name: L0_Audio_Profile
   m_EditorClassIdentifier: 
-  Music: {fileID: 0}
-  Ambience: {fileID: 0}
+  Music: {fileID: 8300000, guid: 96c8be626dc136348b96df4a4731b24b, type: 3}
+  Ambience: {fileID: 8300000, guid: 6581cd691355d7f4e9116ec0c942e277, type: 3}

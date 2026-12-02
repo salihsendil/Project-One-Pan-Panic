@@ -45,15 +45,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6145802789416767019, guid: 42eaad3e53f7b3f448c6fa4441195f58, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -2.000043
+      value: -0.000043034554
       objectReference: {fileID: 0}
     - target: {fileID: 6145802789416767019, guid: 42eaad3e53f7b3f448c6fa4441195f58, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.036
+      value: 1.13
       objectReference: {fileID: 0}
     - target: {fileID: 6145802789416767019, guid: 42eaad3e53f7b3f448c6fa4441195f58, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -7.9981127
+      value: -10.49
       objectReference: {fileID: 0}
     - target: {fileID: 6145802789416767019, guid: 42eaad3e53f7b3f448c6fa4441195f58, type: 3}
       propertyPath: m_LocalRotation.w
@@ -107,6 +107,9 @@ PrefabInstance:
       addedObject: {fileID: 5991077615201222168}
     - targetCorrespondingSourceObject: {fileID: 4269264002875866693, guid: 42eaad3e53f7b3f448c6fa4441195f58, type: 3}
       insertIndex: -1
+      addedObject: {fileID: 1293762359151633864}
+    - targetCorrespondingSourceObject: {fileID: 4269264002875866693, guid: 42eaad3e53f7b3f448c6fa4441195f58, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 3816807325782854301}
   m_SourcePrefab: {fileID: 100100000, guid: 42eaad3e53f7b3f448c6fa4441195f58, type: 3}
 --- !u!1 &4541654729354282176 stripped
@@ -122,7 +125,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4541654729354282176}
   serializedVersion: 4
-  m_Mass: 1
+  m_Mass: 5
   m_Drag: 0
   m_AngularDrag: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
@@ -138,9 +141,9 @@ Rigidbody:
   m_ImplicitTensor: 1
   m_UseGravity: 1
   m_IsKinematic: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_Constraints: 112
-  m_CollisionDetection: 0
+  m_CollisionDetection: 2
 --- !u!136 &4408060859899391419
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -148,7 +151,7 @@ CapsuleCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4541654729354282176}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: aabb895e1aec2ee4988ce96bf886e5a1, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -160,7 +163,7 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.45
   m_Height: 2.3
   m_Direction: 1
   m_Center: {x: 0, y: 1.22, z: 0}
@@ -176,9 +179,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f35e488dab84d74b8254db0b2323ef4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  velocity: {x: 0, y: 0, z: 0}
+  magnitude: 0
+  previousPosition: {x: 0, y: 0, z: 0}
+  actualSpeed: 0
   rb: {fileID: 0}
+  platformHandler: {fileID: 0}
   movementVector: {x: 0, y: 0, z: 0}
-  speed: 3.2
+  baseSpeed: 3.5
+  currentSpeed: 0
+  canSprint: 1
+  isSprinting: 0
+  sprintSpeed: 6
+  sprintDeacceleration: 15
   rotationSpeed: 15
   initialSize: {x: 0, y: 0, z: 0}
 --- !u!114 &3070489804941854016
@@ -207,6 +220,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91b8cdd3753de7541b2e01e6e0e97289, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1293762359151633864
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4541654729354282176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e68d668734d1bf43bb1411830dee865, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startOffset: {x: 0, y: 0.3, z: 0}
+  sphereRadius: 0.1
+  sphereLength: 0.3
+  layerMask:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!114 &3816807325782854301
 MonoBehaviour:
   m_ObjectHideFlags: 0

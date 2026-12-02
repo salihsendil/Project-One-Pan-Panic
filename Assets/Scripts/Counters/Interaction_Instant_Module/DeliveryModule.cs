@@ -23,13 +23,11 @@ public class DeliveryModule : MonoBehaviour, IInstantInteractionModule
         if (!incomingInteractor.GetItem.Transform.TryGetComponent(out Plate plate))
         {
             floatingText.Show("!!!!");
-            Debug.Log("tabak yok");
             return false;
         }
 
         if (recipeMatcher.TryGetRecipeMatch(plate.GetItems, out RecipeSO recipe))
         {
-            Debug.Log("buraya hiç girmedi");
             if (orderManager.TryCompleteOrder(recipe))
             {
                 incomingInteractor.RemoveItem();
@@ -39,8 +37,7 @@ public class DeliveryModule : MonoBehaviour, IInstantInteractionModule
             }
         }
 
-        floatingText.Show("!!!!");
-        Debug.Log("tarif eþleþmedi");
+        floatingText.Show("Wrong Order!");
         return false;
     }
 }

@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class RotatingPlatform : MonoBehaviour
+public class RotatingPlatform : MonoBehaviour, IMoveablePlatform
 {
     [Header("References")]
     [SerializeField] private Rigidbody rb;
@@ -25,6 +25,13 @@ public class RotatingPlatform : MonoBehaviour
     private WaitForFixedUpdate waitForFixedUpdate;
     private Tween shakeTween;
     private Coroutine rotationCoroutine;
+
+
+    public Vector3 GetPointVelocity(Vector3 worldPos)
+    {
+        return rb.GetPointVelocity(worldPos);
+    }
+
 
     private void Awake()
     {
@@ -82,4 +89,6 @@ public class RotatingPlatform : MonoBehaviour
             rb.MoveRotation(Quaternion.Euler(rb.rotation.eulerAngles.x, targetYAngle, rb.rotation.eulerAngles.z));
         }
     }
+
+
 }

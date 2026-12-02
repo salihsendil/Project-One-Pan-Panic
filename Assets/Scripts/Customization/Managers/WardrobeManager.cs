@@ -119,7 +119,6 @@ public class WardrobeManager : ISaveable, IInitializable
             var parts = Enum.GetValues(typeof(BodyPartType));
             foreach (BodyPartType part in parts)
             {
-                UnityEngine.Debug.Log("3");
                 WardrobeCollection newCollection = WardrobeCollection.CreateEmpty();
                 wardrobeCatalog[part] = newCollection;
             }

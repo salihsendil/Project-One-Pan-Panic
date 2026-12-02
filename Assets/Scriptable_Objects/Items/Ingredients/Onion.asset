@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ItemType: 25
   Prefab: {fileID: 7117419937714738901, guid: 822818bbcdf4f1148a8fb64cc1702809, type: 3}
-  InitialMesh: {fileID: -2159734373513975864, guid: c1cfe1a14b440134ebd6289ed9ad65a5, type: 3}
+  InitialMesh: {fileID: 4300000, guid: d99480c4b5fa7f74eada7e8d6a89b19d, type: 2}
   InitialMaterial: {fileID: 2100000, guid: ad39eccb39be39f40b3ba8c2298f9fd2, type: 2}
   Icon: {fileID: 21300000, guid: eddf7500f00b61346977067c40fd50c1, type: 3}
   InitialStage: 0

@@ -14,14 +14,12 @@ public class HeatingModule : MonoBehaviour, IStateModule
         currentInteractor = interactor;
         currentInteractor.OnItemPlaced += ItemPlaced;
         currentInteractor.OnItemRemoved += ItemRemoved;
-        Debug.Log("it is came as param: " + currentInteractor.ToString() + "cooking module initialize");
     }
 
     public void Dispose()
     {
         currentInteractor.OnItemPlaced -= ItemPlaced;
         currentInteractor.OnItemRemoved -= ItemRemoved;
-        Debug.Log("it is gonna go as param: " + currentInteractor.ToString() + "cooking module dispose");
         currentInteractor = null;
     }
 

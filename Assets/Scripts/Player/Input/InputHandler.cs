@@ -24,6 +24,8 @@ public class InputHandler : MonoBehaviour
     public Vector2 InputVector => inputVector;
 
 
+    public event Action OnSprintPerformed;
+
     public event Action OnInteractInstantPerformed;
 
     public event Action OnInteractHoldStarted;
@@ -44,6 +46,8 @@ public class InputHandler : MonoBehaviour
         playerInput.Player.Movement.performed += Move;
         playerInput.Player.Movement.canceled += Move;
 
+        playerInput.Player.Sprint.performed += Sprint;
+
         playerInput.Player.Interact_Instant.performed += InteractInstant;
 
         playerInput.Player.Interact_Hold.started += InteractHoldStarted;
@@ -57,6 +61,8 @@ public class InputHandler : MonoBehaviour
         playerInput.Player.Movement.started -= Move;
         playerInput.Player.Movement.performed -= Move;
         playerInput.Player.Movement.canceled -= Move;
+
+        playerInput.Player.Sprint.performed -= Sprint;
 
         playerInput.Player.Interact_Instant.performed -= InteractInstant;
 
@@ -84,6 +90,11 @@ public class InputHandler : MonoBehaviour
     private void Move(InputAction.CallbackContext context)
     {
         inputVector = context.ReadValue<Vector2>();
+    }
+
+    private void Sprint(InputAction.CallbackContext context)
+    {
+        OnSprintPerformed?.Invoke();
     }
 
     private void InteractInstant(InputAction.CallbackContext context)

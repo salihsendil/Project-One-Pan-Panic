@@ -19,9 +19,10 @@ public class IngredientDispenserCounter : BaseCounter
         instantInteractionModules[1] = GetComponent<IngredientDispenserModule>();
     }
 
-
     public override void InteractInstant(IInteractor incomingInteractor)
     {
+        if (!IsInteractionEnabled) return;
+
         foreach (var module in instantInteractionModules)
         {
             if (module == null) continue;

@@ -158,7 +158,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f636b822ab536084c85d03c8be750fc4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  startItem: {fileID: 0}
+  startItem: {fileID: 932519290193426820}
   holdPoint: {fileID: 2093862674912061911}
 --- !u!114 &5053312903767157649
 MonoBehaviour:
@@ -298,6 +298,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: bf269dc184c0d91469e4de69724ca258, type: 3}
+--- !u!1 &932519290193426820 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6564568059213104081, guid: bf269dc184c0d91469e4de69724ca258, type: 3}
+  m_PrefabInstance: {fileID: 6335155668863449685}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7470172573935801980 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3477232893043371049, guid: bf269dc184c0d91469e4de69724ca258, type: 3}

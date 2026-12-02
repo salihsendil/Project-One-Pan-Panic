@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using Zenject;
 
+
 public class TutorialStepManager : MonoBehaviour
 {
     //Zenject
@@ -18,6 +19,9 @@ public class TutorialStepManager : MonoBehaviour
 
     [Header("Dialogue")]
     [SerializeField] private DialoguePanelDisplay dialoguePanel;
+
+    [Header("Pointer")]
+    [SerializeField] private GuidancePointer pointer;
 
     [Header("Modules")]
     [SerializeField] private List<ItemInteractionModule> interactionModules;
@@ -125,6 +129,7 @@ public class TutorialStepManager : MonoBehaviour
         TutorialStep step = tutorialSteps.Steps[currentStepIndex];
 
         dialoguePanel.SetDialogue(step.Dialogue);
+        pointer.Hide();
 
         bool showSkipText = step.CompletionCondition == TutorialCompletionCondition.Tap;
         dialoguePanel.ShowSkipText(showSkipText);
@@ -134,7 +139,6 @@ public class TutorialStepManager : MonoBehaviour
             foreach (var target in targetList)
             {
                 target.SetInteractionsEnabled(false);
-                target.SetPointer(false);
             }
         }
 
@@ -149,15 +153,12 @@ public class TutorialStepManager : MonoBehaviour
             }
         }
 
-
         if (step.ShowGuidance)
         {
             if (targetPairs.TryGetValue(step.GuidanceType, out List<TutorialCounterTarget> targetList))
             {
                 foreach (var target in targetList)
-                {
-                    target.SetPointer(true, step.GuidanceIcon);
-                }
+                    pointer.Show(target.transform.position, step.GuidanceIcon);
             }
         }
 
@@ -183,8 +184,18 @@ public class TutorialStepManager : MonoBehaviour
     private void CompleteTutorial()
     {
         dialoguePanel.Close();
-        gameObject.SetActive(false);
+
+        foreach (var targetList in targetPairs.Values)
+        {
+            foreach (var target in targetList)
+            {
+                target.SetInteractionsEnabled(true);
+            }
+        }
+
         gameManager.GamePhase = GamePhase.Countdown;
+
+        gameObject.SetActive(false);
     }
 
     private void ItemTransfferred(IInteractor from, IInteractor to, IPickable pickable)

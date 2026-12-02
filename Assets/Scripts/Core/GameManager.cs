@@ -67,7 +67,6 @@ public class GameManager : MonoBehaviour
         switch (GamePhase)
         {
             case GamePhase.Preparation:
-                Debug.Log(timer.Remaining);
                 timer.Tick(deltaTime);
                 if (timer.IsFinished)
                     GamePhase = levelConfig.StartPhase;

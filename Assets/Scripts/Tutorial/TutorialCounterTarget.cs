@@ -8,9 +8,6 @@ public class TutorialCounterTarget : MonoBehaviour
     [Header("Target Type")]
     [SerializeField] private TutorialTargetType tutorialTargetType;
 
-    [Header("UI")]
-    [SerializeField] private GuidancePointer pointer;
-
     public TutorialTargetType TargetType { get => tutorialTargetType; }
 
     private void Awake()
@@ -18,20 +15,10 @@ public class TutorialCounterTarget : MonoBehaviour
         interactableCounter = GetComponent<IInteractableCounter>();
         if (interactableCounter == null)
             Debug.LogError("Interactable Counter could not found!");
-
-        pointer = GetComponentInChildren<GuidancePointer>();
     }
 
     public void SetInteractionsEnabled(bool isEnable)
     {
         interactableCounter.IsInteractionEnabled = isEnable;
-    }
-
-    public void SetPointer(bool isVisible, Sprite sprite = null)
-    {
-        if (isVisible)
-            pointer.Show(sprite);
-        else
-            pointer.Hide();
     }
 }

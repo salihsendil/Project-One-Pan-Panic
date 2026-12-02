@@ -82,11 +82,6 @@ public class OrderManager : MonoBehaviour
                 SpawnOrder();
             }
 
-            else
-            {
-                Debug.Log("Max sayýda sipariþ var.");
-            }
-
             yield return orderDelay;
         }
     }

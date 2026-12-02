@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(Rigidbody))]
-public class MovingPlatform : MonoBehaviour
+public class MovingPlatform : MonoBehaviour, IMoveablePlatform
 {
     [Header("Waypoint")]
     [SerializeField] private Rigidbody rb;
@@ -22,6 +22,13 @@ public class MovingPlatform : MonoBehaviour
     private WaitForSeconds waitDelay;
     private WaitForFixedUpdate waitFixedUpdate;
     private Coroutine coroutine;
+
+
+    public Vector3 GetPointVelocity(Vector3 worldPos)
+    {
+        return rb.GetPointVelocity(worldPos);
+    }
+
 
     private void Awake()
     {
@@ -61,7 +68,7 @@ public class MovingPlatform : MonoBehaviour
                 yield return waitDelay;
             }
 
-            Vector3 targetVector = Vector3.MoveTowards(transform.position, targetWaypoint.position, speed * Time.deltaTime);
+            Vector3 targetVector = Vector3.MoveTowards(rb.position, targetWaypoint.position, speed * Time.deltaTime);
             rb.MovePosition(targetVector);
 
             yield return waitFixedUpdate;

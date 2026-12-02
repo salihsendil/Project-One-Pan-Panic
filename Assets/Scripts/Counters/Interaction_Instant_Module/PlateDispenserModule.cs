@@ -31,15 +31,12 @@ public class PlateDispenserModule : MonoBehaviour, IStateModule
         currentInteractor = interactor;
         currentInteractor.OnItemPlaced += ItemPlaced;
         currentInteractor.OnItemRemoved += ItemRemoved;
-
-        Debug.Log("it is came as param: " + interactor.ToString() + "plate dispenser module initialize");
     }
 
     public void Dispose()
     {
         currentInteractor.OnItemPlaced -= ItemPlaced;
         currentInteractor.OnItemRemoved -= ItemRemoved;
-        Debug.Log("it is gonna go as param: " + currentInteractor.ToString() + "plate dispenser module dispose");
         currentInteractor = null;
     }
 
@@ -51,7 +48,6 @@ public class PlateDispenserModule : MonoBehaviour, IStateModule
         Vector3 offset = plateQueue.Count * positionSetOffset;
         foreach (var p in plateQueue)
         {
-            Debug.Log(p.gameObject.name);
             p.transform.position = holdPoint.position + offset;
             offset -= positionSetOffset;
         }

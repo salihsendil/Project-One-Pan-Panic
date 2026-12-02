@@ -77,6 +77,5 @@ public class PlayerRespawner : MonoBehaviour
 
         timerText.transform.DOScale(Vector3.one, 0.2f)
                            .SetEase(Ease.OutBack);
-
     }
 }

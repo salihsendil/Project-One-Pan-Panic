@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ProcessType: 10
   VisualChangeTiming: 2
-  OutputMesh: {fileID: 4954551146327416492, guid: 624fec2dda62eaa488a920ce6de99eac, type: 3}
+  OutputMesh: {fileID: 4300000, guid: 376190d3146f62245846080f58d132bd, type: 2}
   OutputMaterial: {fileID: 2100000, guid: ad39eccb39be39f40b3ba8c2298f9fd2, type: 2}
   FromStage: 0
   ToStage: 10

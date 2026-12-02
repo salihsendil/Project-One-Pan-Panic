@@ -39,7 +39,6 @@ public class ProgressTracker
             return;
 
         current += deltaTime;
-        Debug.Log("current time: " + current);
 
         if (current >= target)
             current = target;

@@ -39,8 +39,6 @@ public class LevelDataService : ISaveable, IInitializable, IDisposable
             if (levels[i].Scene != currentScene)
                 continue;
 
-            Debug.Log($"Level bulundu: {currentScene}, index: {i}");
-
             if (score > levels[i].Highscore)
             {
                 levels[i].UpdateHighScore(score);

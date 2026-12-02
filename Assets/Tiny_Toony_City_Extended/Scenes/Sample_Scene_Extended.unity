@@ -20434,18 +20434,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 1866730279}
     m_Modifications:
     - target: {fileID: -4216859302048453862, guid: 8d43d0c8acbaff94bba0553211b92d05, type: 3}
-      propertyPath: m_RootOrder
-      value: 121
-      objectReference: {fileID: 0}
-    - target: {fileID: -4216859302048453862, guid: 8d43d0c8acbaff94bba0553211b92d05, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -4216859302048453862, guid: 8d43d0c8acbaff94bba0553211b92d05, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: -4216859302048453862, guid: 8d43d0c8acbaff94bba0553211b92d05, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.299
       objectReference: {fileID: 0}

@@ -58,5 +58,6 @@ public enum TutorialTargetType
     TomatoDispenser,
     LettuceDispenser,
     PlateDispenser,
-    DeliveryCounter
+    DeliveryCounter,
+    TrashCounter
 }

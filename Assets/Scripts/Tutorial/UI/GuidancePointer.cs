@@ -7,11 +7,12 @@ using UnityEngine.UI;
 public class GuidancePointer : MonoBehaviour
 {
     [Header("Canvas")]
+    [SerializeField] private Canvas canvas;
     [SerializeField] private CanvasGroup canvasGroup;
     [SerializeField] private BillboardCanvas billboard;
 
     [Header("Positioning")]
-    [SerializeField] private Vector3 offset = new(0, 0.75f, 0.1f);
+    [SerializeField] private Vector3 offset = new(0, 0.6f, 0.1f);
 
     [Header("Visual")]
     [SerializeField] private Image iconImage;
@@ -24,6 +25,7 @@ public class GuidancePointer : MonoBehaviour
     {
         iconImage = GetComponent<Image>();
         canvasGroup = GetComponent<CanvasGroup>();
+
         canvasGroup.alpha = 0;
 
         transform.localPosition += offset;
@@ -37,8 +39,10 @@ public class GuidancePointer : MonoBehaviour
                             .SetLoops(-1, LoopType.Yoyo);
     }
 
-    public void Show(Sprite tutorialIcon = null)
+    public void Show(Vector3 newPos, Sprite tutorialIcon = null)
     {
+        canvas.transform.position = newPos;
+
         canvasGroup.DOFade(1f, 0.2f).SetEase(Ease.InOutSine);
 
         iconImage.enabled = tutorialIcon != null;

@@ -66,8 +66,6 @@ public class ItemInteractionModule : MonoBehaviour, IInstantInteractionModule
                 return true;
             }
 
-            Debug.Log("plate state");
-
             currentInteractor.GetItem.Transform.TryGetComponent(out ContainerItem currentContainer);
             incomingInteractor.GetItem.Transform.TryGetComponent(out ContainerItem incomingContainer);
 
@@ -75,8 +73,6 @@ public class ItemInteractionModule : MonoBehaviour, IInstantInteractionModule
             {
                 if (incomingContainer != null)
                 {
-                    Debug.Log("ikisi de container");
-
                     if (incomingContainer.HasItems && incomingContainer.CanExportItems() && currentContainer.CanImportItems(incomingContainer.GetItems))
                     {
                         currentContainer.ImportItems(incomingContainer.ExportItems());
@@ -93,8 +89,6 @@ public class ItemInteractionModule : MonoBehaviour, IInstantInteractionModule
 
                 else
                 {
-                    Debug.Log("current container incoming ingredient");
-
                     IPickable incomingItem = incomingInteractor.GetItem;
                     if (currentContainer.CanReceive(incomingItem))
                     {

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b332c529972a3ca45975b66f2dfb525e, type: 3}
   m_Name: L0_Order_Config
   m_EditorClassIdentifier: 
-  MaxOrderCount: 1
+  MaxOrderCount: 2
   OrderSpawnInterval: 15
   Recipes:
   - {fileID: 11400000, guid: f390cf5b2863dad4b98ada4f658235dc, type: 2}

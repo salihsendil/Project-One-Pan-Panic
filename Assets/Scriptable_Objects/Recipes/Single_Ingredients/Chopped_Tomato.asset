@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Chopped_Tomato
   m_EditorClassIdentifier: 
   Icon: {fileID: 0}
-  PreparationTime: 50
-  SuccessScore: 0
-  PenaltyScore: 0
+  PreparationTime: 20
+  SuccessScore: 15
+  PenaltyScore: 10
   Ingredients:
   - IngredientSO: {fileID: 11400000, guid: ce2959479c7cc8742990ae8a6afe5ce4, type: 2}
     RequiredStage: 10
